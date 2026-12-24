@@ -467,7 +467,6 @@ body.una-pagina .book::after { opacity: 0; }
     font: 700 18px/1.2 var(--lectura);
     text-decoration: none;
 }
-.ir-tienda[hidden] { display: none; }
 .ir-tienda:hover { background: #6f1511; }
 .ir-tienda .icono { width: 24px; height: 24px; padding: 0; background: none; stroke: currentColor; }
 .ir-tienda:focus-visible { outline: 3px solid #ffd54a; outline-offset: 3px; }

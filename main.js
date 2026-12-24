@@ -1,15 +1,15 @@
-// Link público de la tienda: escribirlo entre las comillas cuando esté en el hosting.
-// Mientras esté vacío, el botón solo aparece al abrir el libro en esta computadora.
-const LINK_TIENDA = "";
-const LINK_LOCAL = "http://localhost/spooki/"; // necesita XAMPP encendido
+// Botón "Visitar la tienda": lleva a la tienda publicada en internet.
+// Al abrir el libro en esta computadora con XAMPP encendido, usa la copia local (sirve sin wifi).
+const LINK_TIENDA = "https://spooki.ct.ws/principal.html";
+const LINK_LOCAL = "http://localhost/spooki/principal.html";
 
-const enEstaComputadora = ["", "localhost", "127.0.0.1"].includes(location.hostname);
-const linkTienda = enEstaComputadora ? LINK_LOCAL : LINK_TIENDA;
-document.querySelectorAll(".ir-tienda").forEach((enlace) => {
-    if (!linkTienda) return;
-    enlace.href = linkTienda;
-    enlace.hidden = false;
-});
+function ponerLink(link) {
+    document.querySelectorAll(".ir-tienda").forEach((enlace) => (enlace.href = link));
+}
+ponerLink(LINK_TIENDA);
+if (["", "localhost", "127.0.0.1"].includes(location.hostname)) {
+    fetch(LINK_LOCAL, { mode: "no-cors" }).then(() => ponerLink(LINK_LOCAL)).catch(() => {});
+}
 
 // Elementos de la página
 const prevBtn = document.querySelector("#prev-btn");
