@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda virtual Spooki - Proyecto de titulación</title>
+    <link rel="icon" href="Img/spooki_calabaza.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,500&family=Grenze+Gotisch:wght@500;700&family=Open+Sans:wght@700&display=swap">
+    <link rel="stylesheet" href="./style.css?v=28">
+    <script src="./main.js?v=22" defer></script>
+</head>
+<body>
+    <!-- Dibujos reutilizables: íconos, murciélago y adorno de los títulos -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-carrito" viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M18 20h.01"/></symbol>
+        <symbol id="i-megafono" viewBox="0 0 24 24"><path d="M3 10v4h4l9 5V5l-9 5H3zM7 14l2 6h3M19 9c1.5 1.5 1.5 4.5 0 6"/></symbol>
+        <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9V3zM7.5 7.5h.01"/></symbol>
+        <symbol id="i-camion" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h5l3 3v4h-8M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-5 4v-4H3zM8 9h8M8 12.5h5"/></symbol>
+        <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 4c3-1 6-1 8 1 2-2 5-2 8-1v15c-3-1-6-1-8 1-2-2-5-2-8-1zM12 5v15"/></symbol>
+        <symbol id="i-usuario" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 4-7 8-7s8 2 8 7"/></symbol>
+        <symbol id="i-tren" viewBox="0 0 24 24"><path d="M6 3h12v14H6zM6 11h12M9 14h.01M15 14h.01M8 17l-3 4M16 17l3 4"/></symbol>
+        <symbol id="i-reloj" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2"/></symbol>
+        <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 10l3-7h14l3 7zM10 21v-6h4v6"/></symbol>
+        <symbol id="i-caja" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+        <symbol id="i-enchufe" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3c0 4-3 6-6 6s-6-2-6-6zM12 17v5"/></symbol>
+        <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8zM9.5 20h5"/></symbol>
+        <symbol id="i-lupa" viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21"/></symbol>
+        <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 21C5 15 3 12 3 8.5 3 4 9 3 12 7c3-4 9-3 9 1.5C21 12 19 15 12 21z"/></symbol>
+        <symbol id="i-moneda" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7l1.5 3.3 3.5.4-2.6 2.4.7 3.5L12 15l-3.1 1.6.7-3.5L7 10.7l3.5-.4z"/></symbol>
+        <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5M13 17V7M18 17v-8"/></symbol>
+        <symbol id="i-campana" viewBox="0 0 24 24"><path d="M5 17c2-2 2-4 2-7 0-6 10-6 10 0 0 3 0 5 2 7zM10 21h4"/></symbol>
+        <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+        <symbol id="i-candado" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7c0-5 8-5 8 0v4M12 15v2"/></symbol>
+        <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+        <symbol id="i-servidor" viewBox="0 0 24 24"><path d="M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.01M7 16.5h.01"/></symbol>
+        <symbol id="i-pincel" viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-3-3zM9 12l-3 3c-2 0-3 2-3 4 3 0 5-1 5-3l3-3"/></symbol>
+        <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+        <symbol id="i-llave" viewBox="0 0 24 24"><path d="M8 16a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM13 11h9v4M18 11v3"/></symbol>
+        <symbol id="murcielago" viewBox="0 0 64 34"><path d="M32 30C30 25 27 22 23 23C20 18 15 17 11 21C9 14 5 9 0 7C9 3 19 4 26 11L28 5L30.5 9H33.5L36 5L38 11C45 4 55 3 64 7C59 9 55 14 53 21C49 17 44 18 41 23C37 22 34 25 32 30Z"/></symbol>
+        <symbol id="adorno" viewBox="0 0 240 20">
+            <path d="M0 10H98M142 10H240" stroke="currentColor" stroke-width="1.5"/>
+            <svg x="102" width="36" height="20" viewBox="0 0 64 34"><path d="M32 30C30 25 27 22 23 23C20 18 15 17 11 21C9 14 5 9 0 7C9 3 19 4 26 11L28 5L30.5 9H33.5L36 5L38 11C45 4 55 3 64 7C59 9 55 14 53 21C49 17 44 18 41 23C37 22 34 25 32 30Z" fill="currentColor"/></svg>
+        </symbol>
+    </svg>
+
+    <!-- Escena de fondo -->
+    <div class="escena" aria-hidden="true">
+        <div class="niebla"></div>
+        <svg class="bat bat1"><use href="#murcielago"/></svg>
+        <svg class="bat bat2"><use href="#murcielago"/></svg>
+        <svg class="bat bat3"><use href="#murcielago"/></svg>
+        <svg class="bat bat4"><use href="#murcielago"/></svg>
+        <svg class="bat bat5"><use href="#murcielago"/></svg>
+    </div>
+
+    <button id="prev-btn" type="button" aria-label="Página anterior" title="Página anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <!-- Libro -->
+    <main id="book" class="book">
+        <!-- Hoja 1 -->
+        <div class="paper">
+            <article class="front cara cuero portada">
+                <img class="portada-logo" src="Img/spooki_logo_claro.png" alt="Spooki, Vive Halloween">
+                <h1>Implementación de la tienda virtual Spooki</h1>
+                <p class="portada-tema">Sitio web de venta de productos de Halloween</p>
+                <dl class="portada-datos">
+                    <div><dt>Responsable</dt><dd>Claros Alama, Cesar Uziel</dd></div>
+                    <div><dt>Asesor</dt><dd>Niels Arias Campos</dd></div>
+                    <div><dt>Especialidad</dt><dd>Computación e informática</dd></div>
+                </dl>
+                <p class="portada-pie">Proyecto de titulación<br>Lima, Perú, enero del 2027</p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Contenido</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <nav class="indice" aria-label="Contenido">
+                    <button type="button" data-cara="2"><span>Entender el negocio</span><i></i><b>3</b></button>
+                    <button type="button" data-cara="7"><span>Definir la solución</span><i></i><b>8</b></button>
+                    <button type="button" data-cara="12"><span>La tienda virtual</span><i></i><b>13</b></button>
+                    <button type="button" data-cara="19"><span>Evaluación y resultados</span><i></i><b>20</b></button>
+                    <button type="button" data-cara="22"><span>Mi servicio profesional</span><i></i><b>23</b></button>
+                    <button type="button" data-cara="26"><span>Conclusiones</span><i></i><b>27</b></button>
+                    <button type="button" data-cara="27"><span>Referencias</span><i></i><b>28</b></button>
+                </nav>
+                <p class="folio"><span></span><b>2</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 2 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">El proyecto</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <figure class="foto"><img src="Img/captura_catalogo.jpg" alt="Catálogo de la tienda virtual Spooki"></figure>
+                <p class="texto capital">Analicé el negocio de una emprendedora y, con lo aprendido en la carrera, diseñé y programé Spooki: una tienda virtual de Halloween donde el cliente compra y sigue su pedido, y la empresa controla ventas y stock.</p>
+                <p class="folio"><span>Entender el negocio</span><b>3</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Design Thinking</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ol class="etapas">
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-corazon"/></svg><div><b>Empatizar</b><p>Entrevisté a la emprendedora con 16 preguntas.</p></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-lupa"/></svg><div><b>Definir</b><p>Formulé el problema y los objetivos del proyecto.</p></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-idea"/></svg><div><b>Idear</b><p>Elegí las funciones, como el carrito y Noches de Terror.</p></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-pincel"/></svg><div><b>Prototipar</b><p>Hice los bocetos en Figma y programé la tienda.</p></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-escudo"/></svg><div><b>Testear</b><p>Probé en computadora y celular, y revisé los resultados con la emprendedora.</p></div></li>
+                </ol>
+                <p class="folio"><span>Entender el negocio</span><b>4</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 3 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">La entrevista</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <p class="texto">Antes de diseñar, entrevisté a la emprendedora con 16 preguntas. Estas definieron el sitio:</p>
+                <ol class="entrevista">
+                    <li><strong>¿Qué tipo de empresa es?</strong><span>Una tienda de disfraces, decoración, dulces y accesorios de Halloween.</span></li>
+                    <li><strong>¿Tiene presencia en internet?</strong><span>Solo Instagram y WhatsApp, con atención manual.</span></li>
+                    <li><strong>¿Qué colores y personaje la representan?</strong><span>El rojo, el negro y su calabaza.</span></li>
+                    <li><strong>¿Qué funciones necesita?</strong><span>Carrito, pagos con Yape y tarjeta, envíos y control de stock.</span></li>
+                    <li><strong>¿Los clientes deben registrarse?</strong><span>Es opcional: con cuenta siguen sus pedidos y juntan puntos.</span></li>
+                </ol>
+                <p class="folio"><span>Entender el negocio</span><b>5</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">El mercado de Halloween</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <p class="cifra"><b>S/ 116 000</b> vendidos en 2026 a más de 2 000 clientes, en el local y por mensajes</p>
+                <svg class="velas" viewBox="0 0 392 282" role="img" aria-label="Ventas de 2026: setiembre S/ 17 000, octubre S/ 78 000 y noviembre S/ 21 000">
+                    <defs><radialGradient id="halo"><stop offset="0" stop-color="#f9b04a" stop-opacity=".55"/><stop offset="1" stop-color="#f9b04a" stop-opacity="0"/></radialGradient></defs>
+                    <g><ellipse cx="70" cy="189" rx="34" ry="36" fill="url(#halo)"/><path d="M70 179c9 12 10 24 0 26c-10-2-9-14 0-26z" fill="#f07a1c"/><path d="M70 190c4 6 5 13 0 14c-5-1-4-8 0-14z" fill="#ffe2a0"/><path d="M70 204v9" stroke="#2a1a12" stroke-width="2"/><rect x="38" y="213" width="64" height="37" fill="#e3c893"/><path d="M38 213h64v10c-5 0-4 12-9 12s-4-10-9-10s-5 5-9 5s-4-8-9-8s-4 16-10 16s-5-14-9-14s-4 3-9 3z" fill="#fff4da"/><text x="70" y="169" class="v">S/ 17 000</text><text x="70" y="274" class="m">Setiembre</text></g>
+                    <g><ellipse cx="196" cy="56" rx="34" ry="36" fill="url(#halo)"/><path d="M196 46c9 12 10 24 0 26c-10-2-9-14 0-26z" fill="#f07a1c"/><path d="M196 57c4 6 5 13 0 14c-5-1-4-8 0-14z" fill="#ffe2a0"/><path d="M196 71v9" stroke="#2a1a12" stroke-width="2"/><rect x="164" y="80" width="64" height="170" fill="#f07a1c"/><path d="M164 80h64v10c-5 0-4 12-9 12s-4-10-9-10s-5 5-9 5s-4-8-9-8s-4 16-10 16s-5-14-9-14s-4 3-9 3z" fill="#fff4da"/><text x="196" y="36" class="v">S/ 78 000</text><text x="196" y="274" class="m">Octubre</text></g>
+                    <g><ellipse cx="322" cy="180" rx="34" ry="36" fill="url(#halo)"/><path d="M322 170c9 12 10 24 0 26c-10-2-9-14 0-26z" fill="#f07a1c"/><path d="M322 181c4 6 5 13 0 14c-5-1-4-8 0-14z" fill="#ffe2a0"/><path d="M322 195v9" stroke="#2a1a12" stroke-width="2"/><rect x="290" y="204" width="64" height="46" fill="#e3c893"/><path d="M290 204h64v10c-5 0-4 12-9 12s-4-10-9-10s-5 5-9 5s-4-8-9-8s-4 16-10 16s-5-14-9-14s-4 3-9 3z" fill="#fff4da"/><text x="322" y="160" class="v">S/ 21 000</text><text x="322" y="274" class="m">Noviembre</text></g>
+                    <path d="M8 250H384" stroke="#2a1a12" stroke-width="2"/>
+                </svg>
+                <p class="texto">Octubre concentra dos tercios de las ventas. En Lima hay pocas tiendas especializadas en Halloween que vendan en línea con stock y envío.</p>
+                <p class="folio"><span>Entender el negocio</span><b>6</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 4 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">El problema</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ul class="datos">
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-chat"/></svg><div><strong>Atención manual</strong><span>Cada pedido se atendía uno por uno por Instagram y WhatsApp.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-libro"/></svg><div><strong>Catálogo sin orden</strong><span>Faltaba un solo lugar con precios, fotos y stock.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg><div><strong>Alcance limitado</strong><span>Solo se podía atender a pocos clientes al mismo tiempo.</span></div></li>
+                </ul>
+                <div class="recuadro"><strong>Formulación del problema</strong><p>¿Cómo puede Spooki vender más y atender a más clientes a la vez, sin depender de los mensajes?</p></div>
+                <p class="folio"><span>Entender el negocio</span><b>7</b></p>
+            </article>
+            <article class="back cara noche centrada">
+                <img class="calabaza" src="Img/spooki_calabaza.png" alt="">
+                <h2 class="titulo">Objetivo general</h2>
+                <p class="lema">Digitalizar la tienda Spooki con una tienda virtual propia para <em>aumentar las ventas</em> y <em>ampliar el alcance</em> del negocio.</p>
+                <p class="texto">Con el uso de las nuevas herramientas tecnológicas web.</p>
+                <p class="folio"><span>Definir la solución</span><b>8</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 5 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">Objetivos específicos</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ul class="datos">
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-carrito"/></svg><div><strong>Automatizar la venta</strong><span>de los productos en la web.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-megafono"/></svg><div><strong>Publicitar la marca</strong><span>y lo que ofrece la tienda.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg><div><strong>Detallar cada producto</strong><span>con precio, stock, fotos y reseñas.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-camion"/></svg><div><strong>Informar</strong><span>los métodos de pago y las formas de entrega.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-chat"/></svg><div><strong>Comunicar</strong><span>al vendedor y al cliente por chat y WhatsApp.</span></div></li>
+                </ul>
+                <p class="folio"><span>Definir la solución</span><b>9</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Misión, visión y valores</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <div class="lapidas">
+                    <section><h3>Misión</h3><p>Ofrecer productos temáticos de calidad a precios justos, para que cada celebración sea inolvidable.</p></section>
+                    <section><h3>Visión</h3><p>Ser la tienda de Halloween y temática de terror líder del Perú para el 2030.</p></section>
+                </div>
+                <p class="valores"><strong>Valores</strong> Creatividad, honestidad con el cliente, trabajo en equipo y muchas ganas de divertirse.</p>
+                <p class="folio"><span>Definir la solución</span><b>10</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 6 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">Branding</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <p class="texto">La identidad que hace única a la marca:</p>
+                <div class="marca">
+                    <img src="Img/spooki_logo_claro.png" alt="Logo de Spooki">
+                    <dl>
+                        <div><dt>Eslogan</dt><dd>“Vive Halloween”: vivirlo, no solo comprar.</dd></div>
+                        <div><dt>Logo</dt><dd>Una calabaza que se reconoce al instante.</dd></div>
+                        <div><dt>Voz</dt><dd>Cercana y divertida, como Jack, la calavera del chat.</dd></div>
+                    </dl>
+                </div>
+                <ul class="paleta">
+                    <li><i style="background:#16171b"></i><b>Noche</b><small>#16171b</small></li>
+                    <li><i style="background:#9e1b22"></i><b>Carmesí</b><small>#9e1b22</small></li>
+                    <li><i style="background:#2f3640"></i><b>Grafito</b><small>#2f3640</small></li>
+                    <li><i style="background:#d4a24c"></i><b>Dorado</b><small>#d4a24c</small></li>
+                    <li><i style="background:#efece7"></i><b>Hueso</b><small>#efece7</small></li>
+                </ul>
+                <p class="letra una-linea"><b>Open Sans</b> siempre legible</p>
+                <p class="folio"><span>Definir la solución</span><b>11</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Herramientas utilizadas</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <dl class="frascos">
+                    <div><dt>Lenguajes</dt><dd>HTML5, CSS3, JavaScript y PHP</dd></div>
+                    <div><dt>Datos</dt><dd>MySQL con XAMPP y phpMyAdmin</dd></div>
+                    <div><dt>Programas</dt><dd>VS Code, Git, Figma, Photoshop y Claude (IA)</dd></div>
+                    <div><dt>Equipo</dt><dd>Laptop Intel Core i5, 16 GB de RAM y disco SSD</dd></div>
+                </dl>
+                <p class="folio"><span>Definir la solución</span><b>12</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 7 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">Diseño adaptable</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <div class="pantallas"><img class="p-grande" src="Img/captura_catalogo.jpg" alt="La tienda en una computadora"><img class="p-chica" src="Img/captura_celular.jpg" alt="La tienda en un celular"></div>
+                <p class="texto">La tienda se adapta a computadora, tablet y celular gracias a CSS Grid, Flexbox y reglas para cada tamaño de pantalla.</p>
+                <a class="ir-tienda" target="_blank" rel="noopener" hidden><svg class="icono" aria-hidden="true"><use href="#i-tienda"/></svg>Visitar la tienda Spooki</a>
+                <p class="folio"><span>La tienda virtual</span><b>13</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Elementos del sitio web</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <h3 class="subtitulo">Lo esencial</h3>
+                <ul class="checks dos">
+                    <li><span>Catálogo y buscador</span></li>
+                    <li><span>Carrito y cupones</span></li>
+                    <li><span>Yape, tarjeta y efectivo</span></li>
+                    <li><span>Cuentas de cliente</span></li>
+                    <li><span>Seguimiento del pedido</span></li>
+                    <li><span>Envío por zonas</span></li>
+                    <li><span>Boleta de venta</span></li>
+                    <li><span>Libro de reclamaciones</span></li>
+                </ul>
+                <h3 class="subtitulo">Lo extra</h3>
+                <ul class="extras"><li>Favoritos y reseñas</li><li>Puntos Spooki</li><li>Chat Jack</li><li>Avisos de stock</li><li>App instalable</li><li>Vista previa en WhatsApp</li></ul>
+                <p class="folio"><span>La tienda virtual</span><b>14</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 8 -->
+        <div class="paper">
+            <article class="front cara noche">
+                <h2 class="titulo">Noches de Terror</h2>
+                <p class="texto">Del 25 al 30 de octubre se abre una puerta cada noche, y detrás hay una oferta.</p>
+                <ol class="puertas" aria-label="Puertas del 25 al 30 de octubre"><li class="puerta"><b>25</b></li><li class="puerta"><b>26</b></li><li class="puerta"><b>27</b></li><li class="puerta"><b>28</b></li><li class="puerta"><b>29</b></li><li class="puerta mega"><b>30</b></li></ol>
+                <p class="texto">La del 30 es la <em>mega oferta</em>. El servidor revisa la fecha, así nadie puede adelantarse.</p>
+                <p class="folio"><span>La tienda virtual</span><b>15</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Panel de administración</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ul class="datos">
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-grafico"/></svg><div><strong>Resumen</strong><span>Ventas de 14 días, más vendidos y stock bajo.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-etiqueta"/></svg><div><strong>Productos</strong><span>Agregar, editar, ocultar y cambiar precios.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-caja"/></svg><div><strong>Pedidos</strong><span>Al cambiar el estado, el cliente lo ve en segundos.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-campana"/></svg><div><strong>Reclamos y avisos</strong><span>Responder y avisar cuando hay stock.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-descarga"/></svg><div><strong>Reportes</strong><span>Exportar a Excel y copias de seguridad.</span></div></li>
+                </ul>
+                <p class="folio"><span>La tienda virtual</span><b>16</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 9 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">Base de datos</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <p class="texto">MySQL guarda la información en 14 tablas. Así se conecta una compra:</p>
+                <div class="esquema">
+                    <div><b>usuarios</b><span>quién compra</span></div><i></i>
+                    <div><b>pedidos</b><span>entrega, pago y estado</span></div><i></i>
+                    <div><b>detalle_pedido</b><span>qué y cuánto lleva</span></div><i></i>
+                    <div><b>productos</b><span>precio, stock y foto</span></div>
+                </div>
+                <div class="recuadro"><strong>Todo o nada</strong><p>Al comprar se guarda el pedido completo y se descuenta el stock, o no se guarda nada.</p></div>
+                <p class="folio"><span>La tienda virtual</span><b>17</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">JavaScript: filtrar</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <p class="texto">Muestra solo los productos que el cliente busca.</p>
+                <figure class="codigo"><figcaption>js / tienda / productos.js</figcaption><pre><i class="k">const</i> visibles = productos.<i class="f">filter</i>(p =&gt;
+  (categoria === <i class="s">'all'</i> ||
+    p.slug === categoria) &amp;&amp;
+  (!busqueda || busqueda.<i class="f">split</i>(<i class="r">/\s+/</i>)
+    .<i class="f">every</i>(palabra =&gt;
+      p.texto.<i class="f">includes</i>(palabra))) &amp;&amp;
+  p.precio &lt;= tope &amp;&amp;
+  (!soloStock || p.stock &gt; <i class="n">0</i>));</pre></figure>
+                <ul class="claves">
+                    <li><code>filter</code><span>revisa los productos uno por uno</span></li>
+                    <li><code>&amp;&amp;</code><span>“y”: se deben cumplir todas</span></li>
+                    <li><code>||</code><span>“o”: basta con una</span></li><li><code>!</code><span>“no”: lo contrario</span></li>
+                </ul>
+                <p class="folio"><span>La tienda virtual</span><b>18</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 10 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">PHP: costo de envío</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <p class="texto">El servidor decide si se cobra el envío y cuánto.</p>
+                <figure class="codigo"><figcaption>php / carrito_lib.php</figcaption><pre><i class="v">$envio</i> = <i class="n">0</i>;
+<i class="k">if</i> (<i class="v">$items</i> &amp;&amp; !<i class="v">$recojo</i> &amp;&amp; !<i class="v">$envio_gratis</i>
+    &amp;&amp; (<i class="v">$subtotal</i> - <i class="v">$descuento</i>)
+      &lt; <i class="m">ENVIO_GRATIS_DESDE</i>) {
+  <i class="k">if</i> (<i class="v">$entrega</i> === <i class="s">'metro'</i>) {
+    <i class="v">$envio</i> = <i class="m">ENVIO_METRO_CENTIMOS</i>;
+  } <i class="k">elseif</i> (<i class="v">$distrito</i> !== <i class="k">null</i>) {
+    <i class="v">$envio</i> = <i class="m">ENVIO_ZONA_CENTIMOS</i>[
+      <i class="m">DISTRITOS_ENVIO</i>[<i class="v">$distrito</i>]];
+  } <i class="k">else</i> {
+    <i class="v">$falta_distrito</i> = <i class="k">true</i>;
+  }
+}</pre></figure>
+                <ul class="claves">
+                    <li><code>if</code><span>Metro: precio fijo</span></li>
+                    <li><code>elseif</code><span>distrito: precio según zona</span></li>
+                    <li><code>else</code><span>pide elegir el distrito</span></li>
+                </ul>
+                <p class="folio"><span>La tienda virtual</span><b>19</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Evaluación de los consumidores</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <p class="texto">Los productos gustan: más de 2 000 clientes compraron en 2026. Para evaluar la web, diseñé esta encuesta.</p>
+                <div class="encuesta">
+                    <p class="simulado">Ejemplo con 20 respuestas simuladas</p>
+                    <div class="pregunta"><strong>¿Fue fácil encontrar un producto?</strong>
+                        <div class="barra" role="img" aria-label="Aceptación 15, duda 4, rechazo 1, de 20 respuestas simuladas"><i class="si" style="flex-grow:15">15</i><i class="duda" style="flex-grow:4">4</i><i class="no" style="flex-grow:1">1</i></div></div>
+                    <div class="pregunta"><strong>¿Te gustó el diseño?</strong>
+                        <div class="barra" role="img" aria-label="Aceptación 16, duda 3, rechazo 1, de 20 respuestas simuladas"><i class="si" style="flex-grow:16">16</i><i class="duda" style="flex-grow:3">3</i><i class="no" style="flex-grow:1">1</i></div></div>
+                    <div class="pregunta"><strong>¿Comprarías por esta web?</strong>
+                        <div class="barra" role="img" aria-label="Aceptación 14, duda 4, rechazo 2, de 20 respuestas simuladas"><i class="si" style="flex-grow:14">14</i><i class="duda" style="flex-grow:4">4</i><i class="no" style="flex-grow:2">2</i></div></div>
+                    <p class="leyenda"><span class="si">Aceptación</span><span class="duda">Duda</span><span class="no">Rechazo</span></p>
+                </div>
+                <p class="texto siguiente"><strong>Siguiente paso:</strong> aplicarla a clientes reales.</p>
+                <p class="folio"><span>Evaluación y resultados</span><b>20</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 11 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">Impacto del proyecto</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <h3 class="subtitulo">Externalidades positivas</h3>
+                <ul class="impacto">
+                    <li class="mas"><span><strong>Otras empresas ganan:</strong> reparto, Yape y bancos, hosting, internet y luz</span></li>
+                    <li class="mas"><span><strong>Proveedores:</strong> sus productos llegan a más clientes</span></li>
+                    <li class="mas"><span><strong>Menos riesgo:</strong> menos billetes falsos y menos gasto en local</span></li>
+                </ul>
+                <h3 class="subtitulo">Externalidades negativas</h3>
+                <ul class="impacto">
+                    <li class="menos"><span><strong>Más energía:</strong> servidores y equipos encendidos</span></li>
+                    <li class="menos"><span><strong>Más empaques:</strong> cada envío usa cajas y bolsas</span></li>
+                    <li class="menos"><span><strong>Dependencia:</strong> si falla internet o el hosting, no se vende</span></li>
+                </ul>
+                <p class="folio"><span>Evaluación y resultados</span><b>21</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">Resultados económicos</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <table class="cuentas" aria-label="Estado de resultados de 2026">
+                    <tr><th scope="row">Ventas netas</th><td>S/ 116 000</td></tr>
+                    <tr><th scope="row">Costo de ventas</th><td>− S/ 69 600</td></tr>
+                    <tr class="total"><th scope="row">Utilidad bruta</th><td>S/ 46 400</td></tr>
+                    <tr><th scope="row">Gastos de ventas</th><td>− S/ 22 000</td></tr>
+                    <tr><th scope="row">Gastos de administración</th><td>− S/ 6 800</td></tr>
+                    <tr class="total"><th scope="row">Utilidad operativa</th><td>S/ 17 600</td></tr>
+                    <tr><th scope="row">Ingresos financieros</th><td>S/ 140</td></tr>
+                    <tr><th scope="row">Impuesto a la renta</th><td>− S/ 1 774</td></tr>
+                </table>
+                <p class="cifra sello"><b>S/ 15 966</b> de utilidad neta en 2026: quedan S/ 13.8 de cada S/ 100 vendidos</p>
+                <p class="folio"><span>Evaluación y resultados</span><b>22</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 12 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">El mercado del desarrollo web</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ul class="datos">
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-tienda"/></svg><div><strong>Plataformas: WIX, WordPress y Shopify</strong><span>Usan plantillas y cobran una mensualidad.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg><div><strong>Constructores con IA</strong><span>Hacen sitios rápidos, pero genéricos.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-enchufe"/></svg><div><strong>Trabajo remoto y global</strong><span>Puedo atender a clientes de cualquier lugar.</span></div></li>
+                </ul>
+                <div class="recuadro"><strong>Mi diferencia</strong><p>Controlo toda la estructura, el contenido y la apariencia del sitio, sin plantillas ni mensualidades de una plataforma.</p></div>
+                <p class="folio"><span>Mi servicio profesional</span><b>23</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">¿Quién me contrataría?</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <dl class="ficha">
+                    <div><dt>Quién</dt><dd>Empresarios y emprendedores que quieren estar en internet</dd></div>
+                    <div><dt>Dónde</dt><dd>Primero en Lima; el servicio también puede ser remoto</dd></div>
+                    <div><dt>Perfil</dt><dd>Estudios superiores; su presupuesto depende de la etapa de su empresa</dd></div>
+                    <div><dt>Necesita</dt><dd>Presencia en la web, crecer y automatizar sus ventas</dd></div>
+                </dl>
+                <div class="recuadro"><strong>Cómo le vendo</strong><p>Le muestro un ejemplo de su sitio y elijo el plan según cómo compra: sin cambios, con mejoras poco a poco o con crecimiento constante.</p></div>
+                <p class="folio"><span>Mi servicio profesional</span><b>24</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 13 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">Mis planes de servicio</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ol class="planes">
+                    <li><b>Plan 1</b><span>Sitio estático</span><em>S/ 400<small>+ S/ 25 al mes</small></em></li>
+                    <li><b>Plan 2</b><span>Sitio dinámico</span><em>S/ 600<small>+ S/ 30 al mes</small></em></li>
+                    <li><b>Plan 3</b><span>Sitio interactivo</span><em>S/ 900<small>+ S/ 40 al mes</small></em></li>
+                    <li><b>Plan 4</b><span>Carrito y pago en línea</span><em>S/ 1 500<small>+ S/ 60 al mes</small></em></li>
+                    <li class="elegido"><b>Plan 5</b><span>Base de datos y stock</span><em>S/ 2 500<small>+ S/ 90 al mes</small></em></li>
+                </ol>
+                <p class="nota">El desarrollo se paga una vez. Hosting, dominio y mantenimiento, cada mes. Spooki usa el <b>Plan 5</b>.</p>
+                <p class="folio"><span>Mi servicio profesional</span><b>25</b></p>
+            </article>
+            <article class="back cara">
+                <h2 class="titulo">¿Por qué contratarme?</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ul class="checks">
+                    <li><span>Soporte y mantenimiento si hay un error</span></li>
+                    <li><span>Nuevas tecnologías: animaciones, transiciones y efectos 3D</span></li>
+                    <li><span>Comunicación directa conmigo</span></li>
+                    <li><span>El cliente elige la estructura, el contenido y la apariencia</span></li>
+                    <li><span>Posicionamiento en buscadores (SEO)</span></li>
+                    <li><span>Servicio completo: hosting, dominio y almacenamiento</span></li>
+                    <li><span>Precios negociables</span></li>
+                </ul>
+                <p class="folio"><span>Mi servicio profesional</span><b>26</b></p>
+            </article>
+        </div>
+
+        <!-- Hoja 14 -->
+        <div class="paper">
+            <article class="front cara">
+                <h2 class="titulo">Conclusiones</h2>
+                <svg class="adorno" aria-hidden="true"><use href="#adorno"/></svg>
+                <ul class="datos">
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-tienda"/></svg><div><strong>Digitalización</strong><span>Spooki pasó de vender por mensajes a tener una tienda virtual propia.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-servidor"/></svg><div><strong>Automatización</strong><span>Catálogo, carrito, pedidos y stock usan una sola base de datos.</span></div></li>
+                    <li><svg class="icono" aria-hidden="true"><use href="#i-usuario"/></svg><div><strong>Mejor atención</strong><span>El cliente consulta precios, envíos y su pedido por sí mismo.</span></div></li>
+                </ul>
+                <div class="recuadro"><strong>Siguiente paso</strong><p>Publicar la tienda en un hosting con dominio propio.</p></div>
+                <a class="ir-tienda" target="_blank" rel="noopener" hidden><svg class="icono" aria-hidden="true"><use href="#i-tienda"/></svg>Visitar la tienda Spooki</a>
+                <p class="folio"><span>Conclusiones</span><b>27</b></p>
+            </article>
+            <article class="back cara cuero contraportada">
+                <h2 class="titulo">Referencias</h2>
+                <ul class="fuentes">
+                    <li><strong>Spooki</strong> Sitio web de la tienda y estado de resultados 2026</li>
+                    <li><strong>MDN Web Docs</strong> developer.mozilla.org</li>
+                    <li><strong>Manual de PHP</strong> php.net/manual/es</li>
+                    <li><strong>Documentación de MySQL</strong> dev.mysql.com/doc</li>
+                    <li><strong>Videotutoriales</strong> CSS Grid, Flexbox, JavaScript, SEO, diseño responsive y cuánto cobrar por un sitio web</li>
+                </ul>
+                <p class="gracias">Con la enseñanza de los profesores Aldo Vargas y Niels Arias Campos</p>
+            </article>
+        </div>
+    </main>
+
+    <button id="next-btn" type="button" aria-label="Página siguiente" title="Página siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+</body>
+</html>
